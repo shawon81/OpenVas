@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out openvas-scanner
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Formatting
         run: |
           clang-format -i -style=file {src,misc,nasl}/*.{c,h}
@@ -18,7 +18,7 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-rust
       - run: cargo clippy -- -D warnings
       - run: cargo fmt --check
@@ -28,7 +28,7 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-rust
       - run: cargo install typos-cli
       - run: typos
@@ -38,6 +38,6 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: cargo install cargo-audit
       - run: cargo audit
